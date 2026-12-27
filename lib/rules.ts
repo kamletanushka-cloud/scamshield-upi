@@ -116,7 +116,7 @@ export const PATTERNS: Pattern[] = [
   {
     id: "courier-customs", title: "Courier / customs fee trap", category: "Advance-fee fraud",
     severity: "medium", points: 24,
-    test: /(parcel|courier|package|shipment|delivery).{0,40}(customs|held|stuck|fee|charge|pay|release)|customs (duty|fee|charge).{0,32}(pay|₹|rs\.?)/i,
+    test: /(parcel|courier|package|shipment|delivery).{0,40}(customs|held|stuck|seized|fee|charge|pay|release)|customs (duty|fee|charge).{0,32}(pay|₹|rs\.?)/i,
     why: "Fake courier messages invent a held parcel and a small customs/delivery fee. The fee page harvests card/UPI details.",
     action: "Track parcels only on the courier's official site using your own tracking ID.",
   },
@@ -144,7 +144,7 @@ export const PATTERNS: Pattern[] = [
   {
     id: "secrecy", title: "Secrecy instruction", category: "Pressure tactics",
     severity: "medium", points: 16,
-    test: /don'?t tell (anyone|the bank|your family)|keep (this|it) (secret|confidential)|do not (inform|tell) (the )?bank|stay on (the )?call/i,
+    test: /don'?t tell|not to tell|do not tell|told me not to (tell|inform)|keep (this|it) (secret|confidential)|do not (inform|tell) (the )?bank|stay on (the )?call/i,
     why: "Isolation is a control tactic. Legitimate institutions never forbid you from telling your bank or family.",
     action: "Tell someone you trust and your bank immediately. Secrecy protects only the scammer.",
   },

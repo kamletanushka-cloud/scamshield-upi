@@ -76,6 +76,12 @@ describe("manually typed real-life complaints", () => {
     });
   }
 
+  it("scores a digital-arrest description as high risk", () => {
+    const r = analyze("a man called saying he is from cyber cell, my parcel was seized, he told me not to tell anyone and transfer 50000 rupees");
+    expect(r.verdict).toBe("High risk");
+    expect(r.findings.some((f) => f.id === "secrecy")).toBe(true);
+  });
+
   it("parses amounts written as plain rupees", () => {
     expect(parseInput("they asked me to transfer 50000 rupees").amount).toBe(50000);
     expect(parseInput("pay 2 lakh for the plot token").amount).toBe(200000);
