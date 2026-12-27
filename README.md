@@ -4,6 +4,8 @@
 
 ### Check before you pay.
 
+**Live demo:** https://scamshield-upi-hazel.vercel.app
+
 ScamShield UPI is an explainable risk checker for UPI payment requests. Paste a UPI ID, a suspicious payment-request message, or a `upi://pay` QR payload, and it returns a **Risk Score out of 100** with every red flag listed — evidence, why it matters, and what to do next. It flags risk patterns; it never claims to prove fraud.
 
 ## ✨ What it catches
