@@ -4,9 +4,11 @@
 
 ### Check before you pay.
 
-**Live demo:** https://scamshield-upi-hazel.vercel.app
-
-ScamShield UPI is an explainable risk checker for UPI payment requests. Paste a UPI ID, a suspicious payment-request message, or a `upi://pay` QR payload, and it returns a **Risk Score out of 100** with every red flag listed — evidence, why it matters, and what to do next. It flags risk patterns; it never claims to prove fraud.
+ScamShield UPI is an explainable risk checker for UPI payment requests.
+Paste a UPI ID, a suspicious payment-request message, or a `upi://pay` QR
+payload, and it returns a **Risk Score out of 100** with every red flag
+listed — evidence, why it matters, and what to do next. It flags risk
+patterns; it never claims to prove fraud.
 
 ## ✨ What it catches
 
@@ -18,11 +20,30 @@ ScamShield UPI is an explainable risk checker for UPI payment requests. Paste a 
 - **External payment links** and requests to share OTP/PIN/CVV
 - **QR payload decoding** — see the real payee, name and amount inside a `upi://pay` code before scanning
 
-Plus sample scam scenarios, a before-you-pay checklist, and a visible checked-requests history. Nothing pasted leaves the browser.
+## 🗂️ Five pages, one job
+
+- **Check** — describe what happened in your own words, or paste a UPI ID,
+  message or QR payload; assessment updates as you type
+- **Register complaint** — record the incident with category, channel,
+  scammer ID/phone, amount and date; get a reference number (e.g. SS-2026-XXXXX)
+- **Red-flag library** — every scam pattern explained, searchable
+- **My records** — persistent search history and registered complaints,
+  remembered on-device, with JSON export
+- **How scoring works** — methodology, thresholds and honest limitations
+
+The engine recognises manually described real-life fraud: digital-arrest
+calls, job registration fees, investment doubling, courier/customs traps,
+remote-access (AnyDesk) requests, family-emergency impersonation, loan fees,
+marketplace QR advances, gift-card demands and more. Nothing typed leaves
+the browser.
 
 ## 🧪 Tested like a pro
 
-The rule engine (`lib/rules.ts`) is covered by **Vitest unit tests** (`lib/rules.test.ts`) — parsing, each scam pattern, score capping, and a normal café payment staying low-risk. **GitHub Actions CI** runs tests and a production build on every push.
+The rule engine (`lib/rules.ts`) is covered by **Vitest unit tests**
+(`lib/rules.test.ts`) — parsing, each scam pattern, score capping, and a
+normal café payment staying low-risk, and 10 manually-typed
+real-life complaint scenarios. **GitHub Actions CI** runs tests and
+a production build on every push.
 
 ```bash
 npm test
@@ -52,4 +73,5 @@ Open http://localhost:3000 — no API keys, no environment variables.
 
 ---
 
-Built by **Tanushka Kamle** — MCA student, aspiring AI engineer, content creator & video editor.
+Built by **Tanushka Kamle** — MCA student, aspiring AI engineer,
+content creator & video editor.
