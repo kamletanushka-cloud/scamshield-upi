@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ink: #14231b;
+  --paper: #f7f1e3;
+  --cream: #fffaf0;
+  --green: #0d4d33;
+  --green-deep: #083626;
+  --marigold: #f2a81d;
+  --cherry: #b3122f;
+  --muted: #6b6252;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(242, 168, 29, 0.22), transparent 34rem),
+    radial-gradient(circle at 90% 10%, rgba(13, 77, 51, 0.18), transparent 30rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display { font-family: var(--font-display), Georgia, serif; }
+.font-mono2 { font-family: var(--font-mono), ui-monospace, monospace; }
+
+.receipt {
+  background: var(--cream);
+  border: 1px solid rgba(20, 35, 27, 0.14);
+  box-shadow: 0 24px 60px rgba(8, 54, 38, 0.16);
+}
+
+.receipt-edge {
+  height: 12px;
+  background:
+    linear-gradient(-45deg, transparent 8px, var(--cream) 0),
+    linear-gradient(45deg, transparent 8px, var(--cream) 0);
+  background-size: 16px 16px;
+  transform: rotate(180deg);
+}
+
+.stamp {
+  display: inline-block;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+.field {
+  width: 100%;
+  border: 1.5px solid rgba(20, 35, 27, 0.25);
+  border-radius: 14px;
+  background: #fff;
+  padding: 1rem;
+  color: var(--ink);
+  outline: none;
+}
+.field:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(13, 77, 51, 0.15); }
+.field::placeholder { color: #8a7f6a; }
