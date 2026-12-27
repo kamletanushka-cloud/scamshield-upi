@@ -10,6 +10,23 @@ payload, and it returns a **Risk Score out of 100** with every red flag
 listed — evidence, why it matters, and what to do next. It flags risk
 patterns; it never claims to prove fraud.
 
+## 📸 Screenshots
+
+### Checker — digital-arrest description assessed as High risk
+![ScamShield checker](screenshots/s1-checker.png)
+
+### Register a complaint
+![Register complaint](screenshots/s2-register-complaint.png)
+
+### Red-flag library
+![Red-flag library](screenshots/s3-red-flag-library.png)
+
+### My records — saved checks and complaints
+![My records](screenshots/s4-my-records.png)
+
+### How scoring works
+![How scoring works](screenshots/s5-how-scoring-works.png)
+
 ## ✨ What it catches
 
 - **Collect-request tricks** — "enter your PIN to receive money" (PIN is only for paying)
