@@ -8,7 +8,7 @@ import { loadChecks, saveCheck, setComplaintDraft, type SavedCheck } from "../li
 const VERDICT_STYLE: Record<string, string> = {
   "High risk": "text-[#a31621]",
   Caution: "text-[#9a6206]",
-  "Looks safer": "text-[#14532d]",
+  "No red flags": "text-[#14532d]", "Looks safer": "text-[#14532d]",
 };
 
 export default function Home() {

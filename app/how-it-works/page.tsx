@@ -17,7 +17,7 @@ export default function HowItWorksPage() {
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
-            ["0–24", "Looks safer", "No strong pattern matched. Still verify the payee name."],
+            ["0–24", "No red flags", "No known pattern matched. That is not proof of safety — still verify the payee name and amount."],
             ["25–54", "Caution", "Real red flags present. Slow down and verify independently."],
             ["55–100", "High risk", "Multiple serious patterns. Do not pay. Register and report."],
           ].map(([range, verdict, note]) => (

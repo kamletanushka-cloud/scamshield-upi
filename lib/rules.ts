@@ -13,7 +13,7 @@ export type Finding = {
 
 export type CheckResult = {
   score: number;
-  verdict: "Looks safer" | "Caution" | "High risk";
+  verdict: "No red flags" | "Caution" | "High risk";
   findings: Finding[];
   parsed: {
     upiId: string | null;
@@ -228,7 +228,7 @@ export function analyze(raw: string): CheckResult {
   const text = raw.trim();
   const parsed = parseInput(text);
   const findings: Finding[] = [];
-  if (!text) return { score: 0, verdict: "Looks safer", findings, parsed };
+  if (!text) return { score: 0, verdict: "No red flags", findings, parsed };
 
   if (parsed.isQrPayload && !parsed.upiId) {
     findings.push({
@@ -297,6 +297,25 @@ export function analyze(raw: string): CheckResult {
         action: "Verify the receiver independently before any large payment.",
       });
     }
+    if (parsed.amount >= 10000 && parsed.amount < 45000) {
+      findings.push({
+        id: "large-payment", title: "Large payment — verify before paying", category: "Payment mechanics",
+        severity: "medium", points: parsed.amount >= 25000 ? 20 : 14,
+        evidence: "₹" + parsed.amount.toLocaleString("en-IN"),
+        why: "UPI payments are instant and effectively irreversible. At this size, a wrong or impersonated payee means a serious loss, even when the message itself looks clean.",
+        action: "Confirm the payee name in your app matches who you intend to pay, and verify through a known number if anyone sent you this ID.",
+      });
+    }
+    const smallPurchase = text.match(/\b(coffee|tea|chai|snack|lunch|dinner|breakfast|recharge|movie ticket|bus ticket|auto|rickshaw|vegetables|groceries)\b/i);
+    if (smallPurchase && parsed.amount > 2000) {
+      findings.push({
+        id: "amount-mismatch", title: "Amount does not match the purpose", category: "Payment mechanics",
+        severity: "high", points: 25,
+        evidence: "₹" + parsed.amount.toLocaleString("en-IN") + " for " + smallPurchase[1].toLowerCase(),
+        why: "The stated purpose is a small everyday purchase, but the amount is far beyond it. Extra zeros — typed, edited or inserted by a scammer — are a classic way large payments slip through.",
+        action: "Stop and re-check the amount digit by digit. If someone sent this request, ask them on a known number why it is this high.",
+      });
+    }
     if (parsed.amount >= 100000) {
       findings.push({
         id: "large-amount", title: "Very large amount", category: "Payment mechanics",
@@ -328,7 +347,7 @@ export function analyze(raw: string): CheckResult {
   }
 
   const score = Math.min(100, findings.reduce((s, f) => s + f.points, 0));
-  const verdict = score >= 55 ? "High risk" : score >= 25 ? "Caution" : "Looks safer";
+  const verdict = score >= 55 ? "High risk" : score >= 25 ? "Caution" : "No red flags";
   findings.sort((a, b) => b.points - a.points);
   return { score, verdict, findings, parsed };
 }

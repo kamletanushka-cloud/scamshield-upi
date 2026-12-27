@@ -45,7 +45,7 @@ describe("analyze", () => {
 
   it("keeps a normal café payment low risk", () => {
     const r = analyze("tanushka@okaxis ₹250 for coffee");
-    expect(r.verdict).toBe("Looks safer");
+    expect(r.verdict).toBe("No red flags");
     expect(r.score).toBeLessThan(25);
   });
 
@@ -82,6 +82,13 @@ describe("manually typed real-life complaints", () => {
     expect(r.findings.some((f) => f.id === "secrecy")).toBe(true);
   });
 
+  it("flags an absurd amount for a small purchase", () => {
+    const r = analyze("tanushka@okaxis ₹25,000 for coffee");
+    expect(r.verdict).toBe("Caution");
+    expect(r.findings.some((f) => f.id === "amount-mismatch")).toBe(true);
+    expect(r.findings.some((f) => f.id === "large-payment")).toBe(true);
+  });
+
   it("parses amounts written as plain rupees", () => {
     expect(parseInput("they asked me to transfer 50000 rupees").amount).toBe(50000);
     expect(parseInput("pay 2 lakh for the plot token").amount).toBe(200000);
@@ -90,6 +97,6 @@ describe("manually typed real-life complaints", () => {
   it("always returns an assessment, even with no pattern match", () => {
     const r = analyze("my neighbour asked me to pay for vegetables");
     expect(r.findings.length).toBeGreaterThan(0);
-    expect(r.verdict).toBe("Looks safer");
+    expect(r.verdict).toBe("No red flags");
   });
 });
